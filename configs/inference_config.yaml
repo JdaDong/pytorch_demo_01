@@ -1,0 +1,24 @@
+# =============================================================
+# PyTorch Demo - 推理配置文件
+# =============================================================
+
+# 模型相关
+model:
+  name: "resnet18"
+  num_classes: 10
+  checkpoint_path: "./checkpoints/cifar10_resnet/best_model.pth"
+
+# 推理相关
+inference:
+  batch_size: 64
+  input_dir: "./data/test_images"     # 待推理图片目录
+  output_dir: "./outputs"             # 推理结果输出目录
+  device: "cuda"                      # 推理设备: cuda, cpu
+  use_amp: true                       # 是否使用混合精度推理
+  save_results: true                  # 是否保存推理结果
+
+# 数据集推理 (在测试集上评估)
+eval:
+  dataset: "cifar10"
+  data_dir: "./data"
+  num_workers: 4
